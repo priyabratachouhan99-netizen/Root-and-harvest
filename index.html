@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Root & Harvest — farm products from our farm and trusted partner farmers.">
+<meta name="theme-color" content="#28543b">
+<title>Root & Harvest | Farm to Table</title>
+<style>
+:root{--green:#28543b;--deep:#203f2e;--cream:#f7f4e9;--gold:#d69a35;--ink:#26352b;--muted:#687568;--line:#e5e2d6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream)}
+header{background:var(--green);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:.5px}.brand span{color:#f1c36b}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.95rem}#lang{background:white;color:var(--green);border:0;padding:9px 11px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{padding:58px 7%;background:linear-gradient(110deg,#e8eddb,#f8f1df);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}.eyebrow{display:inline-block;background:#edf2e6;color:var(--green);padding:7px 12px;border-radius:20px;font-size:.78rem;font-weight:bold;letter-spacing:.5px}h1{font-family:Georgia,serif;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.05;margin:16px 0;color:var(--green)}.hero p{font-size:1.08rem;line-height:1.65;max-width:610px}.hero-art{background:#dfe7d3;border-radius:24px;padding:38px;text-align:center;font-size:clamp(3rem,7vw,5rem)}
+.btn{display:inline-block;background:var(--green);color:white;padding:12px 20px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-weight:bold}.btn:hover{background:var(--deep)}section{padding:42px 7%}h2{font-family:Georgia,serif;color:var(--green);font-size:2rem;margin:0 0 10px}.muted{color:var(--muted);line-height:1.55}.category-grid,.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px;margin-top:22px}.category{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;color:var(--ink);width:100%;min-height:104px;transition:.18s}.category:hover,.category.active{border-color:var(--green);box-shadow:0 5px 18px #1d321014;transform:translateY(-1px)}.category-icon{width:66px;height:66px;flex:0 0 66px;border-radius:17px;background:#edf0e4;display:grid;place-items:center;font-size:2.2rem}.category strong{display:block;font-size:1.12rem;color:var(--green);margin-bottom:5px}.category small{color:var(--muted);font-size:.9rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px;align-items:center;justify-content:space-between}
+.filter-group{display:flex;gap:8px;flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;max-width:340px;padding:10px 15px;border:1px solid #d9d7cb;border-radius:25px;font-size:.95rem;outline:none}
+.search-box:focus{border-color:var(--green)}
+.filter{border:1px solid #d9d7cb;background:transparent;color:var(--green);padding:10px 17px;border-radius:25px;cursor:pointer;font-size:.95rem}.filter.active{background:var(--green);color:white;border-color:var(--green)}
+.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;min-width:0;box-shadow:0 5px 18px #1d321008;display:flex;flex-direction:column;justify-content:space-between}.product-art{height:145px;background:#edf0e4;border-radius:15px;display:grid;place-items:center;font-size:4rem}.source{display:inline-block;margin-top:13px;padding:6px 10px;border-radius:20px;font-size:.72rem;font-weight:bold;background:#e8f0e7;color:var(--green)}.source.partner{background:#f8eadf;color:#8b5d3d}.product h3{font-family:Georgia,serif;color:var(--green);font-size:1.3rem;margin:10px 0 4px}.product p{margin:0 0 12px;color:var(--muted);font-size:.92rem}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.price{font-weight:bold;font-size:1.15rem;color:var(--green)}.add{border:0;background:#e8f0e7;color:var(--green);font-size:1.5rem;font-weight:bold;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:.15s}.add:hover{background:var(--green);color:white}.empty{padding:20px;background:white;border-radius:14px;color:var(--muted);margin-top:16px}.farmer{background:#eef1e5}.notice{font-size:.85rem;color:var(--muted);margin-top:16px}footer{background:var(--deep);color:white;padding:28px 7%;line-height:1.7}
+.cart-note{position:fixed;right:16px;bottom:16px;background:var(--green);color:white;padding:14px 20px;border-radius:30px;box-shadow:0 6px 20px #0004;z-index:8;font-size:.98rem;font-weight:bold;cursor:pointer;border:0;display:block}
+.cart-panel{position:fixed;right:14px;bottom:76px;width:min(430px,calc(100vw - 28px));max-height:82vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003;z-index:7}
+.cart-heading,.cart-actions,.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.cart-heading h2{font-size:1.4rem;margin:0}.close-cart{border:0;background:#edf0e4;border-radius:50%;width:34px;height:34px;font-size:1.3rem;cursor:pointer}.cart-row{padding:12px 0;border-bottom:1px solid var(--line)}.cart-row strong{display:block;color:var(--green)}.cart-row small{color:var(--muted)}.cart-controls{display:flex;align-items:center;gap:8px}.cart-controls button,.clear-cart{border:1px solid var(--line);background:#f4f5e9;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--green);font-weight:bold}.remove-item{border:0;background:transparent;color:#a13e32;text-decoration:underline;cursor:pointer;font-size:.82rem;padding:0}.cart-actions{padding-top:14px}.cart-empty{padding:18px 0;color:var(--muted)}
+.checkout-box{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.checkout-box input,.checkout-box textarea,.checkout-box select{width:100%;padding:10px 12px;border:1px solid #d9d7cb;border-radius:8px;font-size:.92rem;font-family:inherit;background:#fff}
+.upi-box{background:#f9f6ec;border:1px solid #e6dec3;border-radius:10px;padding:10px 12px;font-size:.86rem;line-height:1.45}
+.upi-id-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid var(--line);font-family:monospace;font-size:.9rem;font-weight:bold;color:var(--green)}
+.copy-btn{border:0;background:var(--green);color:#fff;padding:5px 10px;border-radius:6px;font-size:.78rem;cursor:pointer;font-family:Arial,sans-serif}
+.upi-pay-btn{background:var(--gold);color:white;text-decoration:none;padding:11px;border-radius:10px;font-weight:bold;text-align:center;display:block;font-size:.95rem}
+.upi-pay-btn:hover{opacity:.92}
+.whatsapp-btn{background:#25D366;color:white;border:0;padding:13px;border-radius:10px;font-weight:bold;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.whatsapp-btn:hover{background:#1ebe5d}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:40px 6%}.hero-art{padding:24px}section{padding:34px 6%}.category-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{padding:12px;gap:9px;min-height:94px}.category-icon{width:54px;height:54px;flex-basis:54px;font-size:1.8rem}.category strong{font-size:1rem}.category small{font-size:.78rem}.product-art{height:115px}.product{padding:11px}.product h3{font-size:1.1rem}}
+@media(max-width:390px){.category-grid,.product-grid{grid-template-columns:1fr}.category{min-height:84px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ROOT <span>&</span> HARVEST</div>
+  <nav>
+    <a href="#shop" id="navShop">Shop</a>
+    <a href="#story" id="navStory">Our story</a>
+    <a href="#farmers" id="navFarmers">Farmers</a>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="or">ଓଡ଼ିଆ (Odia)</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+    </select>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <span class="eyebrow" id="eyebrow">FRESH FROM FARM TO TABLE</span>
+      <h1 id="headline">Good things for everyday tables.</h1>
+      <p id="intro">Discover thoughtfully sourced farm produce from our fields and partner farmers, brought closer to your kitchen.</p>
+      <a class="btn" href="#shop" id="cta">Explore products</a>
+    </div>
+    <div class="hero-art" aria-label="Farm produce illustration">🌾 🥬 🍯</div>
+  </div>
+
+  <section id="shop">
+    <h2 id="shopTitle">Explore our products</h2>
+    <p class="muted" id="shopIntro">Choose a category to see the available varieties and products.</p>
+    <div class="category-grid" id="categoryGrid"></div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="filter active" data-source="all" id="allFilter">All products</button>
+        <button class="filter" data-source="own" id="ownFilter">Our farm</button>
+        <button class="filter" data-source="partner" id="partnerFilter">Partner farmers</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="Search rice, vegetables, spices...">
+    </div>
+
+    <h2 id="selectedTitle" style="font-size:1.55rem;margin-top:26px">All products</h2>
+    <p class="muted" id="selectedIntro">Browse our catalogue and add items to your basket to order via WhatsApp.</p>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="notice" id="sampleNote">Sample prices shown. Final availability and delivery charges will be confirmed on WhatsApp.</p>
+  </section>
+
+  <section class="farmer" id="story">
+    <h2 id="storyTitle">Rooted in trust. Grown with care.</h2>
+    <p id="storyText">Root & Harvest brings together our own farm produce and products from partner farmers. We believe customers should know where their food comes from.</p>
+  </section>
+
+  <section id="farmers">
+    <h2 id="farmerTitle">Grow with us</h2>
+    <p id="farmerText">Are you a farmer or producer interested in partnering with Root & Harvest? We welcome conversations about responsible sourcing and long-term relationships.</p>
+    <p class="muted" id="contactNote">Partner enquiries: priyabratachouhan99@gmail.com · +91 63711 03800<br>Singhari, Block Tarbha, District Sonepur, Odisha, India.</p>
+  </section>
+</main>
+
+<footer>
+  © 2026 Root & Harvest · Farm to table, with care.<br>
+  <small id="footerNote">Singhari, Block Tarbha, District Sonepur, Odisha · WhatsApp Orders: +91 63711 03800 · UPI: 6371103800-x55f-2@ybl</small>
+</footer>
+
+<button type="button" class="cart-note" id="cartNote" aria-label="Open shopping cart">🛒 Cart · 0 items (₹0)</button>
+
+<section id="cartPanel" class="cart-panel" hidden aria-live="polite">
+  <div class="cart-heading">
+    <h2 id="cartTitle">Your basket</h2>
+    <button type="button" class="close-cart" id="closeCart" aria-label="Close basket">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-actions">
+    <strong id="cartCount">0 items · ₹0</strong>
+    <button type="button" class="clear-cart" id="clearCart">Clear basket</button>
+  </div>
+
+  <form id="checkoutForm" class="checkout-box" hidden>
+    <strong id="checkoutTitle" style="color:var(--green)">Delivery & Payment Details</strong>
+    <input type="text" id="custName" placeholder="Your Name *" required>
+    <input type="tel" id="custPhone" placeholder="Phone Number *" required>
+    <textarea id="custAddress" rows="2" placeholder="Full Delivery Address (Village/Town, Landmark) *" required></textarea>
+    <select id="payMethod" aria-label="Payment Method">
+      <option value="UPI (PhonePe / GPay / Paytm)">Pay via UPI (PhonePe / GPay / Paytm)</option>
+      <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+    </select>
+    <div id="upiSection" class="upi-box">
+      <span id="upiLabel">UPI ID (PhonePe / GPay / Paytm):</span>
+      <div class="upi-id-row">
+        <span id="upiIdText">6371103800-x55f-2@ybl</span>
+        <button type="button" class="copy-btn" id="copyUpiBtn">Copy</button>
+      </div>
+      <a id="upiPayBtn" class="upi-pay-btn" href="#" style="margin-top:8px">⚡ Pay Now via UPI App</a>
+    </div>
+    <button type="submit" class="whatsapp-btn" id="whatsappBtn">💬 Order on WhatsApp</button>
+  </form>
+</section>
+
+<script>
+const WHATSAPP_NUMBER = '916371103800';
+const UPI_ID = '6371103800-x55f-2@ybl';
+const PAYEE_NAME = 'Root and Harvest';
+
+const categories=[
+ {id:'all',icon:'🧺',en:'All Products',hi:'सभी उत्पाद',or:'ସବୁ ଉତ୍ପାଦ',subEn:'View complete catalogue',subHi:'पूरी सूची देखें',subOr:'ସମ୍ପୂର୍ଣ୍ଣ ତାଲିକା ଦେଖନ୍ତୁ'},
+ {id:'rice',icon:'🍚',en:'Rice',hi:'चावल',or:'ଚାଉଳ',subEn:'Everyday staples',subHi:'रोज़मर्रा का अनाज',subOr:'ଦୈନନ୍ଦିନ ଖାଦ୍ୟ ଶସ୍ୟ'},
+ {id:'veg',icon:'🥬',en:'Vegetables',hi:'सब्ज़ियाँ',or:'ପନିପରିବା',subEn:'Seasonal vegetables',subHi:'मौसमी सब्ज़ियाँ',subOr:'ଋତୁକାଳୀନ ସତେଜ ପରିବା'},
+ {id:'oil',icon:'🫙',en:'Mustard oil',hi:'सरसों का तेल',or:'ସୋରିଷ ତେଲ',subEn:'Cold, hot & wood pressed',subHi:'कोल्ड, हॉट और लकड़ी घानी',subOr:'କାଠ ଘଣା ଓ ଶୁଦ୍ଧ ସୋରିଷ ତେଲ'},
+ {id:'spices',icon:'🌶️',en:'Spices',hi:'मसाले',or:'ମସଲା',subEn:'Whole spices, powders & masalas',subHi:'साबुत मसाले, पाउडर और मसाला मिश्रण',subOr:'ଗୋଟା ମସଲା ଓ ଗୁଣ୍ଡ ମସଲା'},
+ {id:'honey',icon:'🍯',en:'Honey',hi:'शहद',or:'ମହୁ',subEn:'From verified suppliers',subHi:'विश्वसनीय आपूर्तिकर्ता',subOr:'ବିଶ୍ୱସ୍ତ ଉତ୍ସରୁ ଶୁଦ୍ଧ ମହୁ'},
+ {id:'pulses',icon:'🫘',en:'Pulses & dal',hi:'दालें',or:'ଡାଲି',subEn:'Kitchen favourites',subHi:'रसोई के पसंदीदा',subOr:'ରୋଷେଇ ଘରର ପ୍ରିୟ ଡାଲି'}
+];
+
+const products=[
+ {cat:'rice',name:'Arua rice (raw rice)',hi:'अरुआ चावल (कच्चा चावल)',or:'ଅରୁଆ ଚାଉଳ',pack:'1 kg',price:55,icon:'🍚',source:'partner'},
+ {cat:'rice',name:'Usuna rice (parboiled rice)',hi:'उसुना चावल (उबला हुआ चावल)',or:'ଉଷୁନା ଚାଉଳ',pack:'1 kg',price:50,icon:'🍚',source:'own'},
+ {cat:'rice',name:'Basmati rice',hi:'बासमती चावल',or:'ବାସମତୀ ଚାଉଳ',pack:'1 kg',price:110,icon:'🍚',source:'partner'},
+ {cat:'veg',name:'Potato',hi:'आलू',or:'ଆଳୁ',pack:'1 kg',price:30,icon:'🥔',source:'partner'},
+ {cat:'veg',name:'Tomato',hi:'टमाटर',or:'ଟମାଟୋ (ବିଲାତି)',pack:'1 kg',price:40,icon:'🍅',source:'partner'},
+ {cat:'veg',name:'Onion',hi:'प्याज़',or:'ପିଆଜ',pack:'1 kg',price:35,icon:'🧅',source:'partner'},
+ {cat:'veg',name:'Brinjal',hi:'बैंगन',or:'ବାଇଗଣ',pack:'500 g',price:25,icon:'🍆',source:'partner'},
+ {cat:'veg',name:'Okra (ladyfinger)',hi:'भिंडी',or:'ଭେଣ୍ଡି',pack:'500 g',price:25,icon:'🥬',source:'partner'},
+ {cat:'veg',name:'Cauliflower',hi:'फूलगोभी',or:'ଫୁଲକୋବି',pack:'1 piece',price:35,icon:'🥦',source:'partner'},
+ {cat:'veg',name:'Cabbage',hi:'पत्तागोभी',or:'ବନ୍ଧାକୋବି',pack:'1 piece',price:30,icon:'🥬',source:'partner'},
+ {cat:'veg',name:'Spinach',hi:'पालक',or:'ପାଳଙ୍ଗ ଶାଗ',pack:'1 bunch',price:20,icon:'🥬',source:'partner'},
+ {cat:'veg',name:'Coriander leaves',hi:'हरा धनिया',or:'ଧନିଆ ପତ୍ର',pack:'1 bunch',price:15,icon:'🌿',source:'partner'},
+ {cat:'veg',name:'Green chilli',hi:'हरी मिर्च',or:'କଞ୍ଚା ଲଙ୍କା',pack:'100 g',price:15,icon:'🌶️',source:'partner'},
+ {cat:'veg',name:'Bottle gourd',hi:'लौकी',or:'ଲାଉ',pack:'1 piece',price:30,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Bitter gourd',hi:'करेला',or:'କଲରା',pack:'500 g',price:30,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Pumpkin',hi:'कद्दू',or:'କଖାରୁ (ବୋଇତାଳୁ)',pack:'1 kg',price:30,icon:'🎃',source:'partner'},
+ {cat:'veg',name:'Cucumber',hi:'खीरा',or:'କାକୁଡ଼ି',pack:'500 g',price:25,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Carrot',hi:'गाजर',or:'ଗାଜର',pack:'500 g',price:35,icon:'🥕',source:'partner'},
+ {cat:'veg',name:'Radish',hi:'मूली',or:'ମୂଳା',pack:'500 g',price:20,icon:'🥕',source:'partner'},
+ {cat:'veg',name:'Beetroot',hi:'चुकंदर',or:'ବିଟ୍',pack:'500 g',price:35,icon:'🫜',source:'partner'},
+ {cat:'veg',name:'Green peas',hi:'हरी मटर',or:'ଗ୍ରୀନ୍ ମଟର',pack:'500 g',price:45,icon:'🫛',source:'partner'},
+ {cat:'veg',name:'French beans',hi:'फ्रेंच बीन्स',or:'ବିନ୍ସ',pack:'250 g',price:25,icon:'🫛',source:'partner'},
+ {cat:'veg',name:'Cluster beans',hi:'ग्वार फली',or:'ଗୁଆଁର ଛୁଇଁ',pack:'250 g',price:25,icon:'🥬',source:'partner'},
+ {cat:'veg',name:'Drumstick',hi:'सहजन',or:'ସଜନା ଛୁଇଁ',pack:'250 g',price:30,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Pointed gourd',hi:'परवल',or:'ପୋଟଳ',pack:'500 g',price:35,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Ridge gourd',hi:'तुरई',or:'ଜହ୍ନି',pack:'500 g',price:30,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Snake gourd',hi:'चिचिंडा',or:'ଛଚିନ୍ଦ୍ରା',pack:'500 g',price:25,icon:'🥒',source:'partner'},
+ {cat:'veg',name:'Raw banana',hi:'कच्चा केला',or:'କଞ୍ଚା କଦଳୀ',pack:'500 g',price:25,icon:'🍌',source:'partner'},
+ {cat:'veg',name:'Sweet potato',hi:'शकरकंद',or:'କନ୍ଦମୂଳ',pack:'500 g',price:30,icon:'🍠',source:'partner'},
+ {cat:'veg',name:'Capsicum',hi:'शिमला मिर्च',or:'କ୍ୟାପସିକମ୍',pack:'500 g',price:40,icon:'🫑',source:'partner'},
+ {cat:'veg',name:'Garlic',hi:'लहसुन',or:'ରସୁଣ',pack:'250 g',price:60,icon:'🧄',source:'partner'},
+ {cat:'veg',name:'Ginger',hi:'अदरक',or:'ଅଦା',pack:'250 g',price:45,icon:'🫚',source:'partner'},
+ {cat:'oil',name:'Cold-pressed mustard oil',hi:'कोल्ड-प्रेस्ड सरसों का तेल',or:'କୋଲ୍ଡ-ପ୍ରେସଡ୍ ସୋରିଷ ତେଲ',pack:'1 litre',price:210,icon:'🫙',source:'partner'},
+ {cat:'oil',name:'Hot-pressed mustard oil',hi:'हॉट-प्रेस्ड सरसों का तेल',or:'ହଟ୍-ପ୍ରେସଡ୍ ସୋରିଷ ତେଲ',pack:'1 litre',price:190,icon:'🫙',source:'partner'},
+ {cat:'oil',name:'Wood-pressed mustard oil',hi:'लकड़ी के घानी में पेरा सरसों का तेल',or:'କାଠ ଘଣା ସୋରିଷ ତେଲ',pack:'1 litre',price:240,icon:'🫙',source:'partner'},
+ {cat:'spices',name:'Turmeric powder',hi:'हल्दी पाउडर',or:'ହଳଦୀ ଗୁଣ୍ଡ',pack:'200 g',price:65,icon:'🟡',source:'partner'},
+ {cat:'spices',name:'Whole turmeric',hi:'साबुत हल्दी',or:'ଗୋଟା ହଳଦୀ',pack:'200 g',price:60,icon:'🟡',source:'partner'},
+ {cat:'spices',name:'Red chilli powder',hi:'लाल मिर्च पाउडर',or:'ଲଙ୍କା ଗୁଣ୍ଡ',pack:'200 g',price:75,icon:'🌶️',source:'partner'},
+ {cat:'spices',name:'Whole dried red chilli',hi:'साबुत सूखी लाल मिर्च',or:'ଶୁଖିଲା ଲଙ୍କା',pack:'100 g',price:45,icon:'🌶️',source:'partner'},
+ {cat:'spices',name:'Coriander seeds',hi:'साबुत धनिया',or:'ଗୋଟା ଧନିଆ',pack:'200 g',price:55,icon:'🌿',source:'partner'},
+ {cat:'spices',name:'Coriander powder',hi:'धनिया पाउडर',or:'ଧନିଆ ଗୁଣ୍ଡ',pack:'200 g',price:60,icon:'🌿',source:'partner'},
+ {cat:'spices',name:'Cumin seeds',hi:'जीरा',or:'ଜୀରା',pack:'100 g',price:65,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Black pepper',hi:'काली मिर्च',or:'ଗୋଲମରିଚ',pack:'100 g',price:85,icon:'⚫',source:'partner'},
+ {cat:'spices',name:'Green cardamom',hi:'हरी इलायची',or:'ଗୁଜୁରାତି (ଛୋଟ ଅଳେଇଚ)',pack:'50 g',price:140,icon:'🌿',source:'partner'},
+ {cat:'spices',name:'Black cardamom',hi:'बड़ी इलायची',or:'ବଡ଼ ଅଳେଇଚ',pack:'50 g',price:95,icon:'🌿',source:'partner'},
+ {cat:'spices',name:'Cloves',hi:'लौंग',or:'ଲବଙ୍ଗ',pack:'50 g',price:80,icon:'🌸',source:'partner'},
+ {cat:'spices',name:'Cinnamon',hi:'दालचीनी',or:'ଡାଲଚିନି',pack:'50 g',price:45,icon:'🪵',source:'partner'},
+ {cat:'spices',name:'Bay leaves',hi:'तेज पत्ता',or:'ତେଜପତ୍ର',pack:'25 g',price:20,icon:'🍃',source:'partner'},
+ {cat:'spices',name:'Mustard seeds',hi:'सरसों',or:'ସୋରିଷ',pack:'100 g',price:25,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Fenugreek seeds',hi:'मेथी दाना',or:'ମେଥି',pack:'100 g',price:30,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Fennel seeds',hi:'सौंफ',or:'ପାନମଧୁରୀ',pack:'100 g',price:40,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Carom seeds',hi:'अजवाइन',or:'ଜୁଆଣି',pack:'100 g',price:35,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Asafoetida',hi:'हींग',or:'ହେଙ୍ଗୁ',pack:'25 g',price:65,icon:'🟡',source:'partner'},
+ {cat:'spices',name:'Ajwain powder',hi:'अजवाइन पाउडर',or:'ଜୁଆଣି ଗୁଣ୍ଡ',pack:'100 g',price:40,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Garam masala',hi:'गरम मसाला',or:'ଗରମ ମସଲା',pack:'100 g',price:70,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Curry masala',hi:'करी मसाला',or:'ତରକାରୀ ମସଲା',pack:'100 g',price:60,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Sabzi masala',hi:'सब्ज़ी मसाला',or:'ସବଜି ମସଲା',pack:'100 g',price:55,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Chole masala',hi:'छोले मसाला',or:'ଛୋଲେ ମସଲା',pack:'100 g',price:60,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Pav bhaji masala',hi:'पाव भाजी मसाला',or:'ପାଓ ଭାଜି ମସଲା',pack:'100 g',price:60,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Biryani masala',hi:'बिरयानी मसाला',or:'ବିରିୟାନୀ ମସଲା',pack:'100 g',price:75,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Sambar masala',hi:'सांभर मसाला',or:'ସାମ୍ବର ମସଲା',pack:'100 g',price:60,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Rasam powder',hi:'रसम पाउडर',or:'ରସମ ପାଉଡର',pack:'100 g',price:60,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Panch phoron',hi:'पंचफोरन',or:'ପଞ୍ଚୁଫୁଟଣ',pack:'100 g',price:40,icon:'🌱',source:'partner'},
+ {cat:'spices',name:'Fish curry masala',hi:'मछली करी मसाला',or:'ମାଛ ତରକାରୀ ମସଲା',pack:'100 g',price:65,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Meat masala',hi:'मीट मसाला',or:'ମିଟ୍ ମସଲା',pack:'100 g',price:70,icon:'🥘',source:'partner'},
+ {cat:'spices',name:'Chaat masala',hi:'चाट मसाला',or:'ଚାଟ୍ ମସଲା',pack:'100 g',price:55,icon:'🥘',source:'partner'},
+ {cat:'honey',name:'Raw honey',hi:'कच्चा शहद',or:'କଞ୍ଚା ମହୁ',pack:'500 g',price:260,icon:'🍯',source:'partner'},
+ {cat:'honey',name:'Forest honey',hi:'वन शहद',or:'ଜଙ୍ଗଲୀ ମହୁ',pack:'500 g',price:310,icon:'🍯',source:'partner'},
+ {cat:'pulses',name:'Moong dal',hi:'मूंग दाल',or:'ମୁଗ ଡାଲି',pack:'1 kg',price:115,icon:'🫘',source:'own'},
+ {cat:'pulses',name:'Masoor dal',hi:'मसूर दाल',or:'ମସୁର ଡାଲି',pack:'1 kg',price:95,icon:'🫘',source:'partner'},
+ {cat:'pulses',name:'Chana dal',hi:'चना दाल',or:'ବୁଟ ଡାଲି',pack:'1 kg',price:90,icon:'🫘',source:'partner'},
+ {cat:'pulses',name:'Arhar dal',hi:'अरहर दाल',or:'ହରଡ଼ ଡାଲି',pack:'1 kg',price:145,icon:'🫘',source:'partner'}
+];
+
+let language='en',selectedCategory='all',selectedSource='all',searchQuery='';
+const $=id=>document.getElementById(id);
+const uniqueProducts=[];
+const seenProducts=new Set();
+products.forEach(p=>{
+  const key=p.cat+'|'+p.name.trim().toLowerCase();
+  if(!seenProducts.has(key)){seenProducts.add(key);uniqueProducts.push({...p,id:key});}
+});
+
+const cart=JSON.parse(localStorage.getItem('rh_cart')||'{}');
+function saveCart(){localStorage.setItem('rh_cart',JSON.stringify(cart));}
+
+function getCatName(c){return language==='or'?c.or:(language==='hi'?c.hi:c.en);}
+function getCatSub(c){return language==='or'?c.subOr:(language==='hi'?c.subHi:c.subEn);}
+function getProdName(p){return language==='or'?p.or:(language==='hi'?p.hi:p.name);}
+
+function renderCategories(){
+  $('categoryGrid').innerHTML=categories.map(c=>`<button class="category ${selectedCategory===c.id?'active':''}" data-category="${c.id}" aria-pressed="${selectedCategory===c.id}"><span class="category-icon">${c.icon}</span><span><strong>${getCatName(c)}</strong><small>${getCatSub(c)}</small></span></button>`).join('');
+  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{
+    selectedCategory=b.dataset.category;
+    renderCategories();
+    renderProducts();
+    $('selectedTitle').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+}
+
+function renderProducts(){
+  const q=searchQuery.trim().toLowerCase();
+  const list=uniqueProducts.filter(p=>{
+    const matchCat=(selectedCategory==='all'||p.cat===selectedCategory);
+    const matchSource=(selectedSource==='all'||p.source===selectedSource);
+    const matchSearch=!q||p.name.toLowerCase().includes(q)||p.hi.toLowerCase().includes(q)||p.or.toLowerCase().includes(q);
+    return matchCat&&matchSource&&matchSearch;
+  });
+  const cat=categories.find(c=>c.id===selectedCategory);
+  $('selectedTitle').textContent=cat?getCatName(cat):copy[language].allFilter;
+  const ownLabel=language==='or'?'ଆମ ଚାଷ ଜମି':(language==='hi'?'हमारा खेत':'OUR FARM');
+  const partnerLabel=language==='or'?'ସହଯୋଗୀ ଚାଷୀ':(language==='hi'?'साझेदार किसान':'PARTNER FARMER');
+  const emptyLabel=language==='or'?'କୌଣସି ଉତ୍ପାଦ ମିଳିଲା ନାହିଁ।':(language==='hi'?'कोई उत्पाद नहीं मिला।':'No matching products found.');
+
+  $('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div><div class="product-art">${p.icon}</div><span class="source ${p.source==='partner'?'partner':''}">${p.source==='own'?ownLabel:partnerLabel}</span><h3>${getProdName(p)}</h3><p>${p.pack}</p></div><div class="product-bottom"><span class="price">₹${p.price}</span><button class="add" data-add="${encodeURIComponent(p.id)}" aria-label="Add ${p.name} to basket">+</button></div></article>`).join(''):`<div class="empty">${emptyLabel}</div>`;
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    const id=decodeURIComponent(b.dataset.add);
+    cart[id]=(cart[id]||0)+1;
+    saveCart();
+    renderCart();
+  }));
+}
+
+function renderCart(){
+  const entries=Object.entries(cart).filter(([id,qty])=>qty>0 && uniqueProducts.some(x=>x.id===id));
+  const totalItems=entries.reduce((sum,[,qty])=>sum+qty,0);
+  const totalPrice=entries.reduce((sum,[id,qty])=>{
+    const item=uniqueProducts.find(x=>x.id===id);
+    return sum+(item?item.price*qty:0);
+  },0);
+
+  const cartWord=language==='or'?'🛒 ଟୋକେଇ · ':(language==='hi'?'🛒 टोकरी · ':'🛒 Cart · ');
+  const itemWord=language==='or'?' ଟି ଜିନିଷ':(language==='hi'?' उत्पाद':' item(s)');
+  const removeWord=language==='or'?'କାଢ଼ନ୍ତୁ':(language==='hi'?'हटाएँ':'Remove');
+  const emptyCartWord=language==='or'?'ଆପଣଙ୍କ ଟୋକେଇ ଖାଲି ଅଛି। ଅର୍ଡର ପାଇଁ ଉତ୍ପାଦ ଯୋଡ଼ନ୍ତୁ।':(language==='hi'?'आपकी टोकरी खाली है। शुरू करने के लिए कोई उत्पाद जोड़ें।':'Your basket is empty. Add a product to get started.');
+
+  $('cartNote').textContent=cartWord+totalItems+itemWord+` (₹${totalPrice})`;
+  $('cartCount').textContent=totalItems+itemWord+` · ₹${totalPrice}`;
+  $('cartTitle').textContent=language==='or'?'ଆପଣଙ୍କ ଟୋକେଇ':(language==='hi'?'आपकी टोकरी':'Your basket');
+  $('clearCart').textContent=language==='or'?'ଟୋକେଇ ଖାଲି କରନ୍ତୁ':(language==='hi'?'टोकरी खाली करें':'Clear basket');
+  $('checkoutForm').hidden=entries.length===0;
+
+  $('upiPayBtn').href=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${totalPrice}&cu=INR`;
+  $('upiPayBtn').textContent=(language==='or'?`⚡ UPI ଆପ୍ ରେ ₹${totalPrice} ପେମେଣ୍ଟ କରନ୍ତୁ`:(language==='hi'?`⚡ UPI ऐप से ₹${totalPrice} भुगतान करें`:`⚡ Pay ₹${totalPrice} via UPI App`));
+
+  $('cartItems').innerHTML=entries.length?entries.map(([id,qty])=>{
+    const p=uniqueProducts.find(x=>x.id===id);
+    return `<div class="cart-row"><div><strong>${getProdName(p)}</strong><small>${p.pack} · ₹${p.price} (₹${p.price*qty})</small><br><button class="remove-item" data-remove="${encodeURIComponent(id)}">${removeWord}</button></div><div class="cart-controls"><button type="button" data-minus="${encodeURIComponent(id)}" aria-label="Decrease quantity">−</button><b>${qty}</b><button type="button" data-plus="${encodeURIComponent(id)}" aria-label="Increase quantity">+</button></div></div>`;
+  }).join(''):`<p class="cart-empty">${emptyCartWord}</p>`;
+
+  document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{delete cart[decodeURIComponent(b.dataset.remove)];saveCart();renderCart();}));
+  document.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click',()=>{const id=decodeURIComponent(b.dataset.minus);cart[id]--;if(cart[id]<=0)delete cart[id];saveCart();renderCart();}));
+  document.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click',()=>{const id=decodeURIComponent(b.dataset.plus);cart[id]++;saveCart();renderCart();}));
+}
+
+$('payMethod').addEventListener('change',e=>{
+  $('upiSection').hidden=e.target.value.includes('COD');
+});
+
+$('copyUpiBtn').addEventListener('click',()=>{
+  navigator.clipboard.writeText(UPI_ID);
+  $('copyUpiBtn').textContent='Copied!';
+  setTimeout(()=>{$('copyUpiBtn').textContent='Copy';},1800);
+});
+
+$('searchInput').addEventListener('input',e=>{searchQuery=e.target.value;renderProducts();});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+  selectedSource=b.dataset.source;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
+  renderProducts();
+}));
+$('cartNote').addEventListener('click',()=>$('cartPanel').hidden=!$('cartPanel').hidden);
+$('closeCart').addEventListener('click',()=>$('cartPanel').hidden=true);
+$('clearCart').addEventListener('click',()=>{Object.keys(cart).forEach(k=>delete cart[k]);saveCart();renderCart();});
+
+$('checkoutForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const entries=Object.entries(cart).filter(([id,qty])=>qty>0 && uniqueProducts.some(x=>x.id===id));
+  if(!entries.length)return;
+  const name=$('custName').value.trim();
+  const phone=$('custPhone').value.trim();
+  const address=$('custAddress').value.trim();
+  const payMethod=$('payMethod').value;
+  let total=0;
+  const itemLines=entries.map(([id,qty],idx)=>{
+    const p=uniqueProducts.find(x=>x.id===id);
+    const sub=p.price*qty;
+    total+=sub;
+    return `${idx+1}. ${p.name} / ${p.or} (${p.pack}) x ${qty} = ₹${sub}`;
+  }).join('\n');
+
+  const msg=`*New Order — Root & Harvest*\n\n*Items:*\n${itemLines}\n\n*Estimated Total:* ₹${total}\n*Payment Method:* ${payMethod}\n*UPI ID:* ${UPI_ID}\n\n*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+
+const copy={
+  en:{
+    eyebrow:'FRESH FROM FARM TO TABLE',
+    headline:'Good things for everyday tables.',
+    intro:'Discover thoughtfully sourced farm produce from our fields and partner farmers, brought closer to your kitchen.',
+    cta:'Explore products',
+    shopTitle:'Explore our products',
+    shopIntro:'Choose a category to see the available varieties and products.',
+    selectedIntro:'Browse our catalogue and add items to your basket to order via WhatsApp.',
+    storyTitle:'Rooted in trust. Grown with care.',
+    storyText:'Root & Harvest brings together our own farm produce and products from partner farmers. We believe customers should know where their food comes from.',
+    farmerTitle:'Grow with us',
+    farmerText:'Are you a farmer or producer interested in partnering with Root & Harvest? We welcome conversations about responsible sourcing and long-term relationships.',
+    contactNote:'Partner enquiries: priyabratachouhan99@gmail.com · +91 63711 03800. Singhari, Block Tarbha, District Sonepur, Odisha, India.',
+    footerNote:'Singhari, Block Tarbha, District Sonepur, Odisha · WhatsApp Orders: +91 63711 03800 · UPI: 6371103800-x55f-2@ybl',
+    navShop:'Shop',
+    navStory:'Our story',
+    navFarmers:'Farmers',
+    allFilter:'All products',
+    ownFilter:'Our farm',
+    partnerFilter:'Partner farmers',
+    sampleNote:'Sample prices shown. Final availability and delivery charges will be confirmed on WhatsApp.',
+    checkoutTitle:'Delivery & Payment Details',
+    whatsappBtn:'💬 Order on WhatsApp'
+  },
+  or:{
+    eyebrow:'ଚାଷ ଜମିରୁ ସିଧା ଆପଣଙ୍କ ରୋଷେଇ ଘରକୁ',
+    headline:'ପ୍ରତିଦିନର ଖାଦ୍ୟ ପାଇଁ ଶୁଦ୍ଧ ଓ ଭଲ ଜିନିଷ।',
+    intro:'ଆମ ନିଜ ଚାଷ ଜମି ଏବଂ ସହଯୋଗୀ ଚାଷୀମାନଙ୍କଠାରୁ ସଂଗୃହୀତ ସତେଜ କୃଷି ଉତ୍ପାଦ, ଏବେ ଆପଣଙ୍କ ପାଖରେ।',
+    cta:'ଉତ୍ପାଦ ଦେଖନ୍ତୁ',
+    shopTitle:'ଆମର ଉତ୍ପାଦଗୁଡ଼ିକ ଦେଖନ୍ତୁ',
+    shopIntro:'ବିଭିନ୍ନ ପ୍ରକାରର ସାମଗ୍ରୀ ଦେଖିବା ପାଇଁ ଏକ ବିଭାଗ ବାଛନ୍ତୁ।',
+    selectedIntro:'ତାଲିକା ଦେଖନ୍ତୁ ଏବଂ ହ୍ୱାଟ୍ସଆପ୍ ମାଧ୍ୟମରେ ଅର୍ଡର କରିବାକୁ ଟୋକେଇରେ ଯୋଡ଼ନ୍ତୁ।',
+    storyTitle:'ବିଶ୍ୱାସର ମୂଳଦୁଆ, ଯତ୍ନର ସହ ଚାଷ।',
+    storyText:'Root & Harvest ଆମ ନିଜ ଚାଷ ଜମିର ଅମଳ ଏବଂ ସହଯୋଗୀ ଚାଷୀଙ୍କ ଉତ୍ପାଦକୁ ଏକାଠି ଆଣିଥାଏ। ଗ୍ରାହକମାନେ ସେମାନଙ୍କ ଖାଦ୍ୟ କେଉଁଠାରୁ ଆସୁଛି ତାହା ଜାଣିବା ଉଚିତ ବୋଲି ଆମେ ବିଶ୍ୱାସ କରୁ।',
+    farmerTitle:'ଆମ ସହିତ ଯୋଡ଼ି ହୁଅନ୍ତୁ',
+    farmerText:'ଆପଣ ଜଣେ ଚାଷୀ କିମ୍ବା ଉତ୍ପାଦକ କି? Root & Harvest ସହ ସହଭାଗୀତା ପାଇଁ ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।',
+    contactNote:'ଯୋଗାଯୋଗ: priyabratachouhan99@gmail.com · +91 63711 03800. ସିଂହାରୀ, ବ୍ଲକ ତରଭା, ଜିଲ୍ଲା ସୋନପୁର (ସୁବର୍ଣ୍ଣପୁର), ଓଡ଼ିଶା।',
+    footerNote:'ସିଂହାରୀ, ବ୍ଲକ ତରଭା, ଜିଲ୍ଲା ସୋନପୁର, ଓଡ଼ିଶା · ହ୍ୱାଟ୍ସଆପ୍ ଅର୍ଡର: +91 63711 03800 · UPI: 6371103800-x55f-2@ybl',
+    navShop:'ଦୋକାନ',
+    navStory:'ଆମ କାହାଣୀ',
+    navFarmers:'ଚାଷୀ',
+    allFilter:'ସବୁ ଉତ୍ପାଦ',
+    ownFilter:'ଆମ ଚାଷ ଜମି',
+    partnerFilter:'ସହଯୋଗୀ ଚାଷୀ',
+    sampleNote:'ଏଠାରେ ଆନୁମାନିକ ମୂଲ୍ୟ ଦିଆଯାଇଛି। ଅନ୍ତିମ ମୂଲ୍ୟ ଏବଂ ଡେଲିଭରି ଚାର୍ଜ ହ୍ୱାଟ୍ସଆପ୍ ରେ ନିଶ୍ଚିତ କରାଯିବ।',
+    checkoutTitle:'ଡେଲିଭରି ଓ ପେମେଣ୍ଟ ବିବରଣୀ',
+    whatsappBtn:'💬 ହ୍ୱାଟ୍ସଆପ୍ ରେ ଅର୍ଡର କରନ୍ତୁ'
+  },
+  hi:{
+    eyebrow:'खेत से आपकी थाली तक',
+    headline:'हर दिन की थाली के लिए अच्छी चीज़ें।',
+    intro:'हमारे खेतों और साझेदार किसानों से चुने गए कृषि उत्पाद आपकी रसोई तक।',
+    cta:'उत्पाद देखें',
+    shopTitle:'हमारे उत्पाद देखें',
+    shopIntro:'अलग-अलग किस्में और उत्पाद देखने के लिए एक श्रेणी चुनें।',
+    selectedIntro:'सूची देखें और व्हाट्सएप पर ऑर्डर करने के लिए उत्पादों को अपनी टोकरी में जोड़ें।',
+    storyTitle:'विश्वास से जुड़े, देखभाल से उगाए।',
+    storyText:'Root & Harvest हमारे अपने खेतों की उपज और साझेदार किसानों के उत्पादों को एक साथ लाता है। हमारा मानना है कि ग्राहकों को पता होना चाहिए कि उनका भोजन कहाँ से आता है।',
+    farmerTitle:'हमारे साथ जुड़ें',
+    farmerText:'क्या आप किसान या उत्पादक हैं और Root & Harvest के साथ साझेदारी करना चाहते हैं? हम जिम्मेदार खरीद और लंबे समय के सहयोग पर बातचीत का स्वागत करते हैं।',
+    contactNote:'साझेदारी पूछताछ: priyabratachouhan99@gmail.com · +91 63711 03800. सिंघारी, ब्लॉक तरभा, जिला सोनपुर, ओडिशा, भारत।',
+    footerNote:'सिंघारी, ब्लॉक तरभा, जिला सोनपुर, ओडिशा · व्हाट्सएप ऑर्डर: +91 63711 03800 · UPI: 6371103800-x55f-2@ybl',
+    navShop:'दुकान',
+    navStory:'हमारी कहानी',
+    navFarmers:'किसान',
+    allFilter:'सभी उत्पाद',
+    ownFilter:'हमारा खेत',
+    partnerFilter:'साझेदार किसान',
+    sampleNote:'यहाँ अनुमानित कीमतें दिखाई गई हैं। अंतिम उपलब्धता और डिलीवरी शुल्क व्हाट्सएप पर कन्फर्म किया जाएगा।',
+    checkoutTitle:'डिलीवरी और भुगतान विवरण',
+    whatsappBtn:'💬 व्हाट्सएप पर ऑर्डर करें'
+  }
+};
+
+function setLanguage(v){
+  language=v;
+  document.documentElement.lang=v;
+  Object.entries(copy[v]).forEach(([k,val])=>{if($(k))$(k).textContent=val});
+  $('searchInput').placeholder=v==='or'?'ଚାଉଳ, ପରିବା, ମସଲା ଖୋଜନ୍ତୁ...':(v==='hi'?'चावल, सब्ज़ियाँ, मसाले खोजें...':'Search rice, vegetables, spices...');
+  $('lang').value=v;
+  renderCategories();
+  renderProducts();
+  renderCart();
+}
+$('lang').addEventListener('change',e=>setLanguage(e.target.value));
+renderCategories();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
